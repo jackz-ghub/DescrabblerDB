@@ -12,13 +12,18 @@ import java.io.FileInputStream;
 import java.nio.file.StandardOpenOption;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
-import java.util.Arrays;
 
 
 public class DescrabblerDB {
@@ -128,6 +133,7 @@ public class DescrabblerDB {
                 }
         }
         //end options
+        
         if("+".equals(main)) {
             System.out.println("Enter a new word for the accepted words list:");
             String newWordEntry = input.next();
@@ -150,6 +156,7 @@ public class DescrabblerDB {
                 System.out.println("Could not verify input");
             } 
         }
+        //end add
         }
     }
     
