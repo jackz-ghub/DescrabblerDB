@@ -5,15 +5,39 @@
     <artifactId>DescrabblerDB</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
+    
+    <build>
+        <plugins>
+            <plugin>
+    <groupId>org.openjfx</groupId>
+    <artifactId>javafx-maven-plugin</artifactId>
+    <version>0.0.8</version>
+    <configuration>
+        <mainClass>com.mycompany.mavenproject3.DescrabblerDB</mainClass>
+        <options>
+            <option>--enable-native-access=javafx.graphics</option>
+        </options>
+    </configuration>
+</plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.0</version>
+                <configuration>
+                    <release>11</release>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
     <dependencies>
         <dependency>
             <groupId>org.mongodb</groupId>
             <artifactId>mongodb-driver-sync</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.jfxcore</groupId>
+            <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
-            <version>18-ea+1</version>
+            <version>25.0.5.1</version>
             <type>jar</type>
         </dependency>
         <dependency>
@@ -40,7 +64,7 @@
          <dependency>
     <groupId>org.openjfx</groupId>
     <artifactId>javafx-controls</artifactId>
-    <version>27.0.1.1</version>
+    <version>25.0.5.1</version>
              <type>jar</type>
          </dependency>
         

@@ -14,26 +14,69 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
-
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+import javafx.scene.control.Button;
+import javafx.geometry.*;
+import javafx.scene.layout.*;
 
-public class DescrabblerDB {
+public class DescrabblerDB extends Application {
     
     private static int[] values = {
         1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3, 1, 1, 3, 10,
         1, 1, 1, 1, 4, 4, 8, 4, 10
     };
   
+     @Override
+    public void start(Stage stage) {
+        
+        var inputButton = new Button("Input");
+        var optionsButton = new Button("Options");
+        var adminButton = new Button("Admin");
+
+        inputButton.setOnAction(event -> System.out.println("main area"));
+        StackPane root = new StackPane();
+        HBox buttonBox = new HBox(100);
+        
+        buttonBox.setPadding(new Insets(50, 50, 50, 50));
+        buttonBox.setAlignment(Pos.TOP_CENTER);
+        
+        inputButton.setPrefWidth(150);
+        inputButton.setPrefHeight(50);
+        inputButton.setStyle("-fx-font-size: 24px;");
+        
+        optionsButton.setPrefWidth(150);
+        optionsButton.setPrefHeight(50);
+        optionsButton.setStyle("-fx-font-size: 24px;");
+        
+        adminButton.setPrefWidth(150);
+        adminButton.setPrefHeight(50);
+        adminButton.setStyle("-fx-font-size: 24px;");
+        
+        var label = new Label("This window appearing means that"
+                + " Descrabbler is running in JavaFX.");
+        label.setStyle("-fx-font-size: 24px;");
+        
+        
+        buttonBox.getChildren().addAll(inputButton, optionsButton, adminButton);
+        root.getChildren().addAll(label, buttonBox);
+        
+        var scene = new Scene(new StackPane(root), 800, 600);
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    
     public static void main(String[] args) {
+        launch();
     String wordsPath = 
             "src/main/java/com/mycompany/mavenproject3/descrabblerWordList.txt";
     Path wordList = Path.of
@@ -171,15 +214,11 @@ public class DescrabblerDB {
         public static String firstLetterSelect = ""; //first letter
         
         public static String lastLetterSelect = ""; //last letter
+
+   
     
     
     public class Login {
-        
-        private static boolean isAdmin(){
-            return false;
-        }
-    
-        
     }
     
     
