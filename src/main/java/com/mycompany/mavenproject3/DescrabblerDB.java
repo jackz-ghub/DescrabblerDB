@@ -24,9 +24,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import javafx.scene.control.Button;
+import javafx.scene.control.*;
 import javafx.geometry.*;
 import javafx.scene.layout.*;
+import javafx.scene.text.Text;
 
 public class DescrabblerDB extends Application {
     
@@ -34,6 +35,13 @@ public class DescrabblerDB extends Application {
         1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3, 1, 1, 3, 10,
         1, 1, 1, 1, 4, 4, 8, 4, 10
     };
+    String wordsPath = 
+            "src/main/java/com/mycompany/mavenproject3/descrabblerWordList.txt";
+    Path wordList = Path.of
+        ("src/main/java/com/mycompany/mavenproject3/descrabblerWordList.txt");
+        Scanner input = new Scanner(System.in);
+        //input page
+        String main = "";
   
      @Override
     public void start(Stage stage) {
@@ -42,12 +50,65 @@ public class DescrabblerDB extends Application {
         var optionsButton = new Button("Options");
         var adminButton = new Button("Admin");
 
-        inputButton.setOnAction(event -> System.out.println("main area"));
-        StackPane root = new StackPane();
-        HBox buttonBox = new HBox(100);
+        var siteLabel = new Label("Descrabbler");
+        siteLabel.setStyle("-fx-font-size: 24px;");
+
+        var orderButtonsLabel = new Label("Order: Descending");
+        orderButtonsLabel.setStyle("-fx-font-size: 15px;");
+        ToggleGroup orderButtons = new ToggleGroup();
+	RadioButton orderAsc = new RadioButton();
+	orderAsc.setText("Ascending");
+	orderAsc.setToggleGroup(orderButtons);
+        orderAsc.setStyle("-fx-font-size: 18px;");
+	RadioButton orderDesc = new RadioButton();
+	orderDesc.setText("Descending");
+	orderDesc.setToggleGroup(orderButtons);
+        orderDesc.setStyle("-fx-font-size: 18px;");
+        orderDesc.setSelected(true);
         
-        buttonBox.setPadding(new Insets(50, 50, 50, 50));
+        var minLengthLabel = new Label("Minimum Length:");
+        minLengthLabel.setStyle("-fx-font-size: 15px;");
+        Spinner minLengthCount = new Spinner(1, 50, 1);
+        var maxLengthLabel = new Label("Maximum Length:");
+        maxLengthLabel.setStyle("-fx-font-size: 15px;");
+        Spinner maxLengthCount = new Spinner(1, 50, 50);
+        
+        var startingLettersLabel = new Label("Only show words starting with:");
+        startingLettersLabel.setStyle("-fx-font-size: 15px;");
+        TextField startingLetters = new TextField();
+        var endingLettersLabel = new Label("Only show words ending with:");
+        endingLettersLabel.setStyle("-fx-font-size: 15px;");
+        TextField endingLetters = new TextField();
+        
+        StackPane input = new StackPane();
+        StackPane options = new StackPane();
+        StackPane admin = new StackPane();
+        BorderPane mainPane = new BorderPane();
+        mainPane.setStyle("-fx-background-color: #f7DEB7;");
+        siteLabel.setStyle("-fx-text-fill: #DE552C;"
+                + "-fx-font-size: 36px;");
+        
+        HBox buttonBox = new HBox(100);
+        VBox siteHeader = new VBox(5);
+        VBox inputBox = new VBox(5);
+        HBox adminAdd = new HBox(10);
+        VBox adminBox = new VBox(10);
+        VBox orderOptions = new VBox(10);
+        VBox wordLengths = new VBox(10);
+        VBox requiredLetters = new VBox(10);
+        HBox allOptions = new HBox(10);
+        
         buttonBox.setAlignment(Pos.TOP_CENTER);
+        buttonBox.setPadding(new Insets(25, 50, 50, 50));
+        inputBox.setPadding(new Insets(0, 50, 0, 50));
+        orderOptions.setPadding(new Insets(50, 25, 0, 25));
+        wordLengths.setPadding(new Insets(50, 25, 0, 25));
+        requiredLetters.setPadding(new Insets(50, 25, 0, 25));
+        allOptions.setAlignment(Pos.CENTER);
+        
+        adminBox.setPadding(new Insets(0, 50, 0, 50));
+        siteLabel.setPadding(new Insets(50, 0, 0, 0));
+        
         
         inputButton.setPrefWidth(150);
         inputButton.setPrefHeight(50);
@@ -60,51 +121,35 @@ public class DescrabblerDB extends Application {
         adminButton.setPrefWidth(150);
         adminButton.setPrefHeight(50);
         adminButton.setStyle("-fx-font-size: 24px;");
+       
         
-        var label = new Label("This window appearing means that"
-                + " Descrabbler is running in JavaFX.");
-        label.setStyle("-fx-font-size: 24px;");
-        
-        
-        buttonBox.getChildren().addAll(inputButton, optionsButton, adminButton);
-        root.getChildren().addAll(label, buttonBox);
-        
-        var scene = new Scene(new StackPane(root), 800, 600);
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    
-    public static void main(String[] args) {
-        launch();
-    String wordsPath = 
-            "src/main/java/com/mycompany/mavenproject3/descrabblerWordList.txt";
-    Path wordList = Path.of
-        ("src/main/java/com/mycompany/mavenproject3/descrabblerWordList.txt");
-        Scanner input = new Scanner(System.in);
         //input page
-        String main = "";
-        System.out.println("Welome to Descrabbler!");
-        while (!"-".equals(main)) {
-
-        System.out.println("! for input");
-        System.out.println("@ to login");
-        System.out.println("* for options");
-        System.out.println("+ to append");
-        System.out.println("- to exit");
+        TextField letterInput = new TextField();
+        letterInput.setPromptText("Enter letters:");
+        letterInput.setStyle("-fx-font-size: 24px;");
+        letterInput.setPadding(new Insets(5, 5, 5, 5));
+        letterInput.setAlignment(Pos.BOTTOM_CENTER);
         
-        main = input.next();
-        if ("!".equals(main)) {
+        Label letterOutput = new Label();
+        letterOutput.setStyle("-fx-font-size: 24px;");
+        letterOutput.setPadding(new Insets(10, 0, 10, 100));
         
-        System.out.println("Enter letters:");
+        letterInput.setOnAction(event -> {try {
+        String letterResults = "";
+        String enteredLetters = letterInput.getText().toLowerCase();
         
-        input.nextLine();
-        String enteredLetters = input.nextLine().toLowerCase();
+        int minValue = (Integer) minLengthCount.getValue();
+        minLength = minValue - 1;
+        int maxValue = (Integer) maxLengthCount.getValue();
+        maxLength = maxValue + 1;
+        
+        firstLetterSelect = startingLetters.getText();
+        lastLetterSelect = endingLetters.getText();
         
         List<String> validWords = getWords(wordsPath, enteredLetters);
 
         if (validWords.isEmpty()) {
-            System.out.println("N/A - 0 points");
+            letterOutput.setText("N/A - 0 points");
         }
         
         if (changeOrder == false) {
@@ -114,52 +159,125 @@ public class DescrabblerDB extends Application {
             validWords.sort((a, b) -> getValue(a) - getValue(b));
         }
         for (String word : validWords) {
-            System.out.println(word + " - " + getValue(word) + " points");
+            
+            letterResults = letterResults + 
+                    (word + " - " + getValue(word) + " points" + "\n");
+            letterOutput.setText(letterResults);
         }
+        }
+        catch (NumberFormatException e) {
+            letterOutput.setText("Invalid letters");
+        } } );
+        //end input
         
-        // end input
-        }
-        if ("*".equals(main)) {
-            if (changeOrder == false) {
-                System.out.println("Words are being sorted in descending"
-                        + " point value");
+        //options page
+        orderDesc.setOnAction (event ->  {
+            changeOrder = false;
+            orderButtonsLabel.setText("Order: Descending");
+        });
+        orderAsc.setOnAction (event -> {
+            changeOrder = true;
+            orderButtonsLabel.setText("Order: Ascending");
+        });
+        
+        
+        //end options
+        
+        
+        //admin page
+        TextField wordListInput = new TextField();
+        wordListInput.setPromptText("Enter letters:");
+        wordListInput.setStyle("-fx-font-size: 24px;");
+        wordListInput.setPadding(new Insets(5, 5, 5, 5));
+        wordListInput.setAlignment(Pos.BOTTOM_CENTER);
+        
+        Label adminLabel = new Label("Add word to list:");
+        adminLabel.setStyle("-fx-font-size: 24px;");
+        
+        
+        wordListInput.setOnAction(event -> {
+        try {
+            String newWordEntry = wordListInput.getText();
+            String listContents = Files.readString(wordList);
+
+            String[] existingWords = listContents.split("\\s+");
+            if (Arrays.asList(existingWords).contains(newWordEntry.toLowerCase())) {
+                adminLabel.setText("Word already exists in list!");
+            } else {
+                try {
+                    String wordUpdate = newWordEntry.toLowerCase();
+
+                    Files.writeString(Path.of(wordsPath), "\n" + wordUpdate,
+                            StandardOpenOption.APPEND);
+                    adminLabel.setText("\"" + wordUpdate 
+                            + "\"" + " has been added to the list!");
+                } catch (IOException e) {
+                    adminLabel.setText("Could not update list");
+                }
             }
-            else {
-                System.out.println("Words are being sorted in ascending"
-                        + " point value");
-            }
-            System.out.println("Enter DESC for descending sort order or ASC"
-                    + " for ascending sort order:");
-            String sort = input.next();
-            if ("DESC".equals(sort)) {
-                changeOrder = false;
-            }
-            else if ("ASC".equals(sort)) {
-                changeOrder = true;
-            }
-            else {
-                System.out.println("Invalid, order unchanged");
-            }
-            
-            System.out.println("Enter starting letter(s), or - for default:");
-            firstLetterSelect = input.next();
-            if ("-".equals(firstLetterSelect)) {
-                firstLetterSelect = "";
-            }
-            
-            System.out.println("Enter ending letter(s), or - for default:");
-            lastLetterSelect = input.next();
-            if ("-".equals(lastLetterSelect)) {
-                lastLetterSelect = "";
-            }
-            
-            System.out.println("Enter minimum word length:");
-            minLength = input.nextInt();
-            
-            System.out.println("Enter maximum word length:");
-            maxLength = input.nextInt();
-            
-            boolean valueChanger = true;
+        } catch (IOException e) {
+            adminLabel.setText("Could not verify input");
+        } } );
+
+        
+        //end admin
+        
+        buttonBox.getChildren().addAll(inputButton, optionsButton, adminButton);
+        siteHeader.getChildren().addAll(siteLabel, buttonBox);
+        siteHeader.setAlignment(Pos.TOP_CENTER);
+        
+        inputBox.getChildren().addAll(letterInput, letterOutput);
+        input.getChildren().addAll(inputBox);
+        
+        orderOptions.getChildren().addAll(orderButtonsLabel, orderDesc, orderAsc);
+        wordLengths.getChildren().addAll(minLengthLabel, minLengthCount,
+                maxLengthLabel, maxLengthCount);
+        requiredLetters.getChildren().addAll(startingLettersLabel, 
+                startingLetters, endingLettersLabel, endingLetters);
+        allOptions.getChildren().addAll(orderOptions, wordLengths, requiredLetters);
+        options.getChildren().addAll(allOptions);
+        
+        adminBox.getChildren().addAll(adminLabel, wordListInput);
+        admin.getChildren().addAll(adminBox);
+
+        mainPane.setTop(siteHeader);
+        mainPane.setCenter(input);
+      
+        
+        var mainScene = new Scene(new BorderPane(mainPane), 800, 600);
+       
+        inputButton.setOnAction(event -> {
+                letterInput.setText("");
+                letterOutput.setText("");
+                mainPane.setCenter(input);
+        });
+        optionsButton.setOnAction(event -> mainPane.setCenter(options));
+        adminButton.setOnAction(event -> mainPane.setCenter(admin));
+        
+        
+        
+        stage.setScene(mainScene);
+        stage.show();
+    }
+
+    
+    public static void main(String[] args) {
+        launch();
+    }
+    
+        //options
+        public static boolean changeOrder = false; //changes asc/desc sort
+        
+        public static int maxLength = 100;
+        
+        public static int minLength = 1;
+        
+        public static String firstLetterSelect = ""; //first letter
+        
+        public static String lastLetterSelect = ""; //last letter
+
+        
+         /*   boolean valueChanger = true;
                 while (valueChanger == true){
                 System.out.println("Change letter values? (Y/N)");
                 if ("N".equals(input.next())) {
@@ -171,59 +289,8 @@ public class DescrabblerDB extends Application {
                     int number = letter - 'a';
                     System.out.println("Enter new value:");
                     values[number]=input.nextInt(); 
-                }
+                } */
 
-                }
-        }
-        //end options
-        
-        if("+".equals(main)) {
-            System.out.println("Enter a new word for the accepted words list:");
-            String newWordEntry = input.next();
-            try {
-            String listContents = Files.readString(wordList); 
-
-            String[] existingWords = listContents.split("\\s+");
-            if (Arrays.asList(existingWords).contains(newWordEntry)) {
-                System.out.println("Word already exists in list!");
-            }
-            else{try {String wordUpdate = "\n" + newWordEntry; 
-
-    Files.writeString(Path.of(wordsPath), wordUpdate, 
-            StandardOpenOption.APPEND);
-            System.out.println(wordUpdate + " has been added to the list");
-    }
-    catch (IOException e) {
-    System.err.println("Could not update list"); } } }
-          catch (IOException e){
-                System.out.println("Could not verify input");
-            } 
-        }
-        //end add
-        }
-    }
-    
-        //options
-        public static boolean changeOrder = false; //changes asc/desc sort
-        
-        
-        public static int maxLength = 100;
-        
-        public static int minLength = 1;
-        
-        public static String firstLetterSelect = ""; //first letter
-        
-        public static String lastLetterSelect = ""; //last letter
-
-   
-    
-    
-    public class Login {
-    }
-    
-    
-    //word list update demo
-   
     
     private static List<String> getWords(String wordsPath, 
     String enteredLetters) {
